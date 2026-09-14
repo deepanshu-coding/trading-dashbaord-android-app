@@ -1,0 +1,56 @@
+name: enalisis_monitor
+description: "EnaLisis Monitor — read-only wallet, positions, trade logs, trade history and analytics dashboard for Delta Exchange India (mainnet)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State management
+  flutter_riverpod: ^2.5.1
+
+  # Networking
+  dio: ^5.5.0
+
+  # HMAC-SHA256 request signing for Delta Exchange API
+  crypto: ^3.0.5
+
+  # Secure on-device storage for API key / secret
+  flutter_secure_storage: ^9.2.2
+
+  # Non-sensitive local cache (onboarding flag, cached product list)
+  shared_preferences: ^2.3.2
+
+  # Charts for PnL curve / equity curve / win-loss distribution
+  fl_chart: ^0.68.0
+
+  # Brand typography (serif display + clean sans body, matched to logo)
+  google_fonts: ^6.2.1
+
+  # Date / number formatting
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/icon.png
+
+# Generates mipmap launcher icons for every density from the single source
+# image below. Run `dart run flutter_launcher_icons` after `flutter pub get`
+# (the CI workflow does this automatically before building the APK).
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  min_sdk_android: 21
