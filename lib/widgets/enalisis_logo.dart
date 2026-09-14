@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
-/// Full brand lockup: a rounded blue-gradient panel with "EnaLisis" set in
-/// the same bold serif style and white-on-blue treatment as the D.P.
-/// Sharma & Co. mark, so the two brands read as one family on the splash
-/// screen.
+/// Brand lockup: deep royal-blue rounded panel with "D.P." on line 1 and
+/// "Sharma & Co." on line 2, matching the D.P. Sharma & Co. logo mark.
 class EnalisisLogoMark extends StatelessWidget {
   final double size;
 
@@ -33,9 +31,25 @@ class EnalisisLogoMark extends StatelessWidget {
         ],
       ),
       alignment: Alignment.center,
-      child: Text(
-        'D.P Sharma & Co.',
-        style: AppTheme.serif(size: size * 0.52, weight: FontWeight.w800, color: Colors.white),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: size * 0.10),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'D.P.',
+                style: AppTheme.serif(size: size * 0.30, weight: FontWeight.w700, color: Colors.white),
+              ),
+              Text(
+                'Sharma',
+                style: AppTheme.serif(size: size * 0.26, weight: FontWeight.w700, color: Colors.white),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -54,8 +68,8 @@ class EnalisisWordmark extends StatelessWidget {
       text: TextSpan(
         style: AppTheme.serif(size: fontSize, weight: FontWeight.w700, color: color),
         children: [
-          TextSpan(text: 'D.P Sharma', style: TextStyle(color: AppColors.brandBlueLight)),
-          TextSpan(text: '& Co.', style: TextStyle(color: color)),
+          TextSpan(text: 'D.P. ', style: TextStyle(color: AppColors.brandBlueLight)),
+          TextSpan(text: 'Sharma & Co.', style: TextStyle(color: color)),
         ],
       ),
     );
