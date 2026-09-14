@@ -34,7 +34,7 @@ class EnalisisLogoMark extends StatelessWidget {
       ),
       alignment: Alignment.center,
       child: Text(
-        'E',
+        'D.P Sharma & Co.',
         style: AppTheme.serif(size: size * 0.52, weight: FontWeight.w800, color: Colors.white),
       ),
     );
@@ -54,8 +54,8 @@ class EnalisisWordmark extends StatelessWidget {
       text: TextSpan(
         style: AppTheme.serif(size: fontSize, weight: FontWeight.w700, color: color),
         children: [
-          TextSpan(text: 'Ena', style: TextStyle(color: AppColors.brandBlueLight)),
-          TextSpan(text: 'Lisis', style: TextStyle(color: color)),
+          TextSpan(text: 'D.P Sharma', style: TextStyle(color: AppColors.brandBlueLight)),
+          TextSpan(text: '& Co.', style: TextStyle(color: color)),
         ],
       ),
     );
