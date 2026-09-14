@@ -28,7 +28,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 4000));
 
     _logoScale = Tween<double>(begin: 0.72, end: 1.0).animate(
       CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.45, curve: Curves.easeOutBack)),
@@ -38,12 +38,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     _taglineFade = CurvedAnimation(parent: _controller, curve: const Interval(0.75, 1.0, curve: Curves.easeIn));
 
     _controller.forward().whenComplete(() {
-      _minimumTimeElapsed = true;
-      _tryNavigate();
+      Future.delayed(const Duration(seconds: 2), () {
+        _minimumTimeElapsed = true;
+        _tryNavigate();
+      });
     });
 
-    // Kick the session bootstrap off immediately so it overlaps the animation
-    // instead of adding to perceived launch time.
     Future.microtask(() => ref.read(sessionControllerProvider));
   }
 
@@ -52,7 +52,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     final session = ref.read(sessionControllerProvider);
     session.when(
       data: (hasCredentials) => _go(hasCredentials),
-      loading: () {}, // will be retried by the listener below
+      loading: () {},
       error: (_, __) => _go(false),
     );
   }
@@ -75,8 +75,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    // Re-attempt navigation once the session future resolves, in case it
-    // was still loading when the animation finished.
     ref.listen(sessionControllerProvider, (previous, next) {
       next.whenData((hasCredentials) {
         if (_minimumTimeElapsed) _go(hasCredentials);
@@ -90,8 +88,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
           animation: _controller,
           builder: (context, _) {
             return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Spacer(flex: 3),
                 FadeTransition(
                   opacity: _logoFade,
                   child: ScaleTransition(
@@ -99,18 +97,18 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                     child: const EnalisisLogoMark(size: 132),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
                 FadeTransition(
                   opacity: _logoFade,
                   child: const EnalisisWordmark(fontSize: 30),
                 ),
-                const Spacer(flex: 2),
+                const SizedBox(height: 80),
                 FadeTransition(
                   opacity: _subsidiaryFade,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 40),
                     child: Text(
-                      'EnaLisis is a wholly owned subsidiary of\nD.P. Sharma & Co.\n(Formerly EnaLisis Co.)',
+                      'D.P. Sharma & Co.\n(Formerly EnaLisis Co.)',
                       textAlign: TextAlign.center,
                       style: AppTheme.sans(size: 13, weight: FontWeight.w500, color: AppColors.textSecondary),
                     ),
@@ -124,7 +122,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                     style: AppTheme.serif(size: 15, weight: FontWeight.w600, color: AppColors.brandBlueLight),
                   ),
                 ),
-                const Spacer(flex: 3),
               ],
             );
           },
