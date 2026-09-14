@@ -35,10 +35,17 @@ class WalletScreen extends ConsumerWidget {
           ),
         ]),
         data: (balances) {
-          final nonZero = balances.where((b) => b.balance != 0 || b.positionMargin != 0 || b.orderMargin != 0).toList();
+          final nonZero = balances
+              .where((b) => b.balance != 0 || b.positionMargin != 0 || b.orderMargin != 0)
+              .toList();
           if (nonZero.isEmpty) {
             return ListView(children: const [
-              SizedBox(height: 420, child: Center(child: Text('No balances found.', style: TextStyle(color: AppColors.textMuted)))),
+              SizedBox(
+                height: 420,
+                child: Center(
+                  child: Text('No balances found.', style: TextStyle(color: AppColors.textMuted)),
+                ),
+              ),
             ]);
           }
           final totalEquity = nonZero.fold<double>(0, (s, b) => s + b.equity);
@@ -59,9 +66,20 @@ class WalletScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('TOTAL EQUITY', style: AppTheme.sans(size: 11.5, weight: FontWeight.w700, color: Colors.white70, letterSpacing: 1.2)),
+                    Text(
+                      'TOTAL EQUITY',
+                      style: AppTheme.sans(
+                        size: 11.5,
+                        weight: FontWeight.w700,
+                        color: Colors.white70,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
                     const SizedBox(height: 8),
-                    Text(Formatters.money(totalEquity), style: AppTheme.serif(size: 30, weight: FontWeight.w800, color: Colors.white)),
+                    Text(
+                      Formatters.money(totalEquity),
+                      style: AppTheme.serif(size: 30, weight: FontWeight.w800, color: Colors.white),
+                    ),
                   ],
                 ),
               ),
@@ -108,8 +126,16 @@ class _BalanceCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Expanded(child: Text(balance.assetSymbol, style: AppTheme.sans(size: 15, weight: FontWeight.w700))),
-              Text(Formatters.money(balance.balance), style: AppTheme.sans(size: 15, weight: FontWeight.w700)),
+              Expanded(
+                child: Text(
+                  balance.assetSymbol,
+                  style: AppTheme.sans(size: 15, weight: FontWeight.w700),
+                ),
+              ),
+              Text(
+                Formatters.money(balance.balance),
+                style: AppTheme.sans(size: 15, weight: FontWeight.w700),
+              ),
             ],
           ),
           const SizedBox(height: 14),
@@ -123,7 +149,11 @@ class _BalanceCard extends StatelessWidget {
           Row(
             children: [
               _field('Position Margin', Formatters.money(balance.positionMargin)),
-              _field('Unrealized', Formatters.moneySigned(balance.unrealizedPnl), color: AppColors.pnlColor(balance.unrealizedPnl)),
+              _field(
+                'Unrealized',
+                Formatters.moneySigned(balance.unrealizedPnl),
+                color: AppColors.pnlColor(balance.unrealizedPnl),
+              ),
             ],
           ),
         ],
@@ -138,7 +168,15 @@ class _BalanceCard extends StatelessWidget {
         children: [
           Text(label, style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
           const SizedBox(height: 3),
-          Text(value, style: AppTheme.sans(size: 13, weight: FontWeight.w600, color: color ?? AppColors.textPrimary)),
+          Text(
+            value,
+            style: AppTheme.sans(
+              size: 13,
+              weight: FontWeight.w600,
+              color: color ?? AppColors.textPrimary,
+            ),
+          ),
+        ],
       ),
     );
   }
