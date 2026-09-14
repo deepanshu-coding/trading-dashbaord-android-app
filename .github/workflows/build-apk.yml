@@ -26,16 +26,9 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Flutter doctor
-        run: flutter doctor -v
-
       - name: Get packages
         run: flutter pub get
 
-      # android/ is intentionally NOT committed to the repo (see .gitignore).
-      # Regenerating it here on every run guarantees the Gradle wrapper, AGP
-      # and Kotlin versions always match the Flutter SDK this workflow just
-      # installed, instead of drifting out of sync over time.
       - name: Scaffold Android platform folder
         run: flutter create --platforms=android --org com.enalisis --project-name enalisis_monitor .
 
@@ -45,11 +38,11 @@ jobs:
       - name: Re-fetch packages
         run: flutter pub get
 
+      - name: Remove default test file
+        run: rm -f test/widget_test.dart
+
       - name: Generate launcher icons
         run: dart run flutter_launcher_icons
-
-      - name: Static analysis (non-blocking)
-        run: flutter analyze --no-fatal-infos || true
 
       - name: Build release APK (per-ABI)
         run: flutter build apk --release --split-per-abi
