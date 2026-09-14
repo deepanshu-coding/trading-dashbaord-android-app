@@ -10,9 +10,8 @@ if [ ! -f "$MANIFEST" ]; then
   exit 1
 fi
 
-# 1. App display name (shown under the launcher icon on the home screen).
-#    NOTE: '&' must be escaped as '\&' inside sed's replacement text.
-sed -i 's/android:label="[^"]*"/android:label="D.P. Sharma \& Co."/' "$MANIFEST"
+# 1. App display name. XML requires '&' to be written as '&amp;'.
+sed -i 's/android:label="[^"]*"/android:label="D.P. Sharma \&amp; Co."/' "$MANIFEST"
 
 # 2. Ensure INTERNET permission is present.
 if ! grep -q 'android.permission.INTERNET' "$MANIFEST"; then
