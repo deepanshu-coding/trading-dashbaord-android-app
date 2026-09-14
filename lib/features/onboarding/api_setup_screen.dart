@@ -104,7 +104,7 @@ class _ApiSetupScreenState extends ConsumerState<ApiSetupScreen> {
     return Scaffold(
       appBar: widget.isFirstRun
           ? null
-          : AppBar(title: const Text('API & Security')),
+          : AppBar(title: const Text('Key & Security')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
@@ -116,7 +116,7 @@ class _ApiSetupScreenState extends ConsumerState<ApiSetupScreen> {
               const SizedBox(height: 8),
               Center(
                 child: Text(
-                  'Connect your Delta Exchange India account',
+                  'Connect your D.P Sharma bot..',
                   style: AppTheme.sans(color: AppColors.textSecondary),
                 ),
               ),
@@ -130,9 +130,8 @@ class _ApiSetupScreenState extends ConsumerState<ApiSetupScreen> {
             _sectionCard(
               title: '2. Enter a read-only API key',
               subtitle:
-                  'Create it at Delta Exchange (India) > Account > API Management. '
-                  'Only "Read Data" permission is required — this app never places, edits, or cancels orders. '
-                  'Make sure it is a production (mainnet) key, not a demo/testnet key.',
+                  'Create it at D.P Sharma bot > Account > API Management. '
+                  'Only "Read Data" permission is required - this app never places, edits, or cancels orders.',
               child: Column(
                 children: [
                   TextField(
@@ -192,7 +191,7 @@ class _ApiSetupScreenState extends ConsumerState<ApiSetupScreen> {
             const SizedBox(height: 8),
             Text(
               'Credentials are stored only on this device, in Android\'s encrypted keystore-backed storage. '
-              'They are never sent anywhere except directly to api.india.delta.exchange, signed per-request.',
+              'They are never sent anywhere except directly to exchange endpoint, signed per-request.',
               style: AppTheme.sans(size: 12, color: AppColors.textMuted),
             ),
           ],
@@ -235,12 +234,12 @@ class _ApiSetupScreenState extends ConsumerState<ApiSetupScreen> {
       );
     }
     if (_ipv4 == null && _ipv6 == null) {
-      return const Text('Could not detect your public IP — check your connection and reopen this screen.');
+      return const Text('Could not detect your public IP - check your connection and reopen this screen.');
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Add the address below to this key\'s IP whitelist in Delta > API Management.',
+        Text('Add the address below to this key\'s IP whitelist in D.P Sharma bot > Account > API Management.',
             style: AppTheme.sans(size: 12.5, color: AppColors.textSecondary)),
         const SizedBox(height: 10),
         if (_ipv4 != null) _ipRow('IPv4', _ipv4!),
