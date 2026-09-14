@@ -1,4 +1,4 @@
-# EnaLisis Monitor
+# D.P Sharma & Co. (formely Enalisis)
 
 A read-only trading monitor for **Delta Exchange India (production/mainnet)**.
 Connects directly from your phone to `api.india.delta.exchange` using a
