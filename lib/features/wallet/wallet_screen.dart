@@ -138,8 +138,7 @@ class _BalanceCard extends StatelessWidget {
         children: [
           Text(label, style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
           const SizedBox(height: 3),
-          Text(value, style: AppTheme.sans(size: 13, weight: FontWeight.w600, color: color)),
-        ],
+          Text(value, style: AppTheme.sans(size: 13, weight: FontWeight.w600, color: color ?? AppColors.textPrimary)),
       ),
     );
   }
