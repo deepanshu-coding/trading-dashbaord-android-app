@@ -17,7 +17,7 @@ if [ ! -f "$MANIFEST" ]; then
 fi
 
 # 1. App display name (shown under the launcher icon on the home screen).
-sed -i 's/android:label="[^"]*"/android:label="EnaLisis Monitor"/' "$MANIFEST"
+sed -i 's/android:label="[^"]*"/android:label="D.P Sharma & Co."/' "$MANIFEST"
 
 # 2. Ensure INTERNET permission is present — required to reach
 #    api.india.delta.exchange and api.ipify.org. Flutter's default
