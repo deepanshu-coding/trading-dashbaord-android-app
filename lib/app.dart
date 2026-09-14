@@ -9,7 +9,7 @@ class EnalisisMonitorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'EnaLisis Monitor',
+      title: 'D.P Sharma & Co.',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
       themeMode: ThemeMode.dark,
