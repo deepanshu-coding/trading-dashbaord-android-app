@@ -23,7 +23,7 @@ class PositionsScreen extends ConsumerWidget {
       color: AppColors.brandBlueLight,
       onRefresh: () async => ref.invalidate(positionsProvider),
       child: positionsAsync.when(
-        loading: () => const LoadingView(message: 'Loading open positions…'),
+        loading: () => const LoadingView(message: 'Fetching open positions…'),
         error: (err, _) => ListView(children: [
           SizedBox(
             height: 480,
