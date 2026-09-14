@@ -21,7 +21,7 @@ class WalletScreen extends ConsumerWidget {
       color: AppColors.brandBlueLight,
       onRefresh: () async => ref.invalidate(walletBalancesProvider),
       child: walletAsync.when(
-        loading: () => const LoadingView(message: 'Loading wallet balances…'),
+        loading: () => const LoadingView(message: 'Fetching wallet balances…'),
         error: (err, _) => ListView(children: [
           SizedBox(
             height: 480,
