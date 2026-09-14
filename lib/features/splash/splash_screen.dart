@@ -87,42 +87,45 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
         child: AnimatedBuilder(
           animation: _controller,
           builder: (context, _) {
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FadeTransition(
-                  opacity: _logoFade,
-                  child: ScaleTransition(
-                    scale: _logoScale,
-                    child: const EnalisisLogoMark(size: 132),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                FadeTransition(
-                  opacity: _logoFade,
-                  child: const EnalisisWordmark(fontSize: 30),
-                ),
-                const SizedBox(height: 80),
-                FadeTransition(
-                  opacity: _subsidiaryFade,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 40),
-                    child: Text(
-                      'D.P. Sharma & Co.\n(Formerly EnaLisis Co.)',
-                      textAlign: TextAlign.center,
-                      style: AppTheme.sans(size: 13, weight: FontWeight.w500, color: AppColors.textSecondary),
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  FadeTransition(
+                    opacity: _logoFade,
+                    child: ScaleTransition(
+                      scale: _logoScale,
+                      child: const EnalisisLogoMark(size: 132),
                     ),
                   ),
-                ),
-                const SizedBox(height: 14),
-                FadeTransition(
-                  opacity: _taglineFade,
-                  child: Text(
-                    'Trust, Transparency and Growth.',
-                    style: AppTheme.serif(size: 15, weight: FontWeight.w600, color: AppColors.brandBlueLight),
+                  const SizedBox(height: 24),
+                  FadeTransition(
+                    opacity: _logoFade,
+                    child: const EnalisisWordmark(fontSize: 30),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 60),
+                  FadeTransition(
+                    opacity: _subsidiaryFade,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 40),
+                      child: Text(
+                        'D.P. Sharma & Co.\n(Formerly EnaLisis Co.)',
+                        textAlign: TextAlign.center,
+                        style: AppTheme.sans(size: 13, weight: FontWeight.w500, color: AppColors.textSecondary),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  FadeTransition(
+                    opacity: _taglineFade,
+                    child: Text(
+                      'Trust, Transparency and Growth.',
+                      style: AppTheme.serif(size: 15, weight: FontWeight.w600, color: AppColors.brandBlueLight),
+                    ),
+                  ),
+                ],
+              ),
             );
           },
         ),
