@@ -25,7 +25,7 @@ class DashboardScreen extends ConsumerWidget {
       color: AppColors.brandBlueLight,
       onRefresh: () async => ref.invalidate(dashboardDataProvider),
       child: dataAsync.when(
-        loading: () => const LoadingView(message: 'Pulling fills & positions from Delta…'),
+        loading: () => const LoadingView(message: 'Fetching fills & positions from Bot...'),
         error: (err, _) => ListView(
           children: [
             SizedBox(
@@ -97,7 +97,7 @@ class _DashboardContent extends StatelessWidget {
           child: PnlCurveChart(equityCurve: metrics.equityCurve),
         ),
         const SizedBox(height: 20),
-        _sectionTitle('Performance'),
+        _sectionTitle('Analysis'),
         const SizedBox(height: 10),
         GridView.count(
           crossAxisCount: 2,
